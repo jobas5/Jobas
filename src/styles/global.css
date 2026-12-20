@@ -2,167 +2,360 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{
-  --copy-btn-margin:10px;
+/* ---------------------------------------------------------------
+ * Design tokens
+ * ------------------------------------------------------------- */
+:root {
+  --bg: 243 241 236;      /* warm paper */
+  --fg: 17 17 17;         /* ink */
+  --muted: 108 106 100;
+  --line: 17 17 17;
+  --surface: 232 229 222;
+  --accent: 255 79 31;    /* signal orange */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --copy-btn-margin: 10px;
 }
 
-@layer base {
-  @font-face {
-    font-family: "Atkinson";
-    src: url("/fonts/atkinson-regular.woff") format("woff");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-  
-  @font-face {
-    font-family: "Atkinson";
-    src: url("/fonts/atkinson-bold.woff") format("woff");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
+html.dark {
+  --bg: 10 10 10;
+  --fg: 236 235 230;
+  --muted: 138 136 130;
+  --line: 236 235 230;
+  --surface: 22 22 21;
+  --accent: 255 98 51;
 }
 
+/* ---------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------- */
 html {
-  overflow-y: scroll;
   color-scheme: light;
-  background-color: white;
-  font-family: "Atkinson", sans-serif;
-  
+  background-color: rgb(var(--bg));
+  -webkit-text-size-adjust: 100%;
 }
 
 html.dark {
   color-scheme: dark;
-  background-color: black;
 }
 
 html,
 body {
-  @apply h-full w-full antialiased;
-  @apply bg-white dark:bg-black;
-  @apply text-black/75 dark:text-white/75;
+  @apply w-full antialiased;
+  @apply bg-bg text-fg font-sans;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
 }
 
 body {
-  @apply relative flex flex-col;
+  @apply relative flex flex-col min-h-screen;
 }
 
 main {
-  @apply flex flex-col flex-1 bg-white dark:bg-black;
+  @apply flex flex-col flex-1;
 }
 
-header {
-  @apply border-b;
-  @apply transition-all duration-300 ease-in-out;
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--bg));
 }
 
-header:not(.scrolled) {
-  @apply bg-transparent border-transparent;
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
-header.scrolled {
-  @apply bg-white/75 dark:bg-black/50;
-  @apply border-black/10 dark:border-white/25;
-  @apply backdrop-blur-sm saturate-200;
-}
-
-article {
-  @apply prose dark:prose-invert max-w-full pb-12;
-}
-
-.page-heading {
-  @apply font-semibold text-black dark:text-white;
-}
-
-.blend {
-  @apply transition-all duration-300 ease-in-out;
-}
-
-/** Light theme particles on home page */
-@keyframes animateParticle {
-  from {
-    transform: translateY(0px);
+/* ---------------------------------------------------------------
+ * Components
+ * ------------------------------------------------------------- */
+@layer components {
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
   }
-  to {
-    transform: translateY(-2000px);
+
+  .hairline {
+    @apply border-line/15;
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute left-0 -bottom-0.5 h-px w-full bg-current;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s var(--ease-expo);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .btn {
+    @apply relative inline-flex items-center gap-3 h-12 pl-6 pr-2 rounded-full overflow-hidden;
+    @apply text-sm font-medium tracking-tight;
+    @apply border border-line/20 text-fg;
+    isolation: isolate;
+  }
+  .btn::before {
+    content: "";
+    @apply absolute inset-0 -z-10 rounded-full bg-fg;
+    transform: translateY(101%);
+    transition: transform 0.6s var(--ease-expo);
+  }
+  .btn:hover {
+    @apply text-bg border-fg;
+  }
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+  .btn .btn-icon {
+    @apply grid place-items-center size-8 rounded-full bg-fg text-bg;
+    transition: background-color 0.4s, color 0.4s, transform 0.6s var(--ease-expo);
+  }
+  .btn:hover .btn-icon {
+    @apply bg-accent text-bg;
+    transform: rotate(-45deg);
+  }
+  .btn-solid {
+    @apply bg-fg text-bg border-fg;
+  }
+  .btn-solid::before {
+    @apply bg-accent;
+  }
+  .btn-solid .btn-icon {
+    @apply bg-bg text-fg;
+  }
+  .btn-solid:hover {
+    @apply border-accent;
+  }
+
+  .icon-btn {
+    @apply grid place-items-center size-10 rounded-full border border-line/15 text-fg;
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+  }
+  .icon-btn:hover {
+    @apply bg-fg text-bg border-fg;
+  }
+  .icon-btn svg {
+    @apply size-[18px] stroke-current;
+  }
+
+  .tag {
+    @apply inline-flex items-center h-6 px-2.5 rounded-full border border-line/15;
+    @apply font-mono text-[10px] uppercase tracking-[0.12em] text-muted;
+  }
+
+  /* Editorial list row used by projects/blog/books */
+  .entry-row {
+    @apply relative block border-t border-line/15 overflow-hidden;
+    isolation: isolate;
+  }
+  .entry-row::before {
+    content: "";
+    @apply absolute inset-0 -z-10 bg-surface;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.6s var(--ease-expo);
+  }
+  .entry-row:hover::before,
+  .entry-row:focus-visible::before {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  .entry-row .entry-title {
+    transition: transform 0.6s var(--ease-expo), color 0.3s;
+  }
+  .entry-row:hover .entry-title {
+    transform: translateX(0.75rem);
+  }
+  .entry-row .entry-arrow {
+    transition: transform 0.6s var(--ease-expo), background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .entry-row:hover .entry-arrow {
+    @apply bg-accent border-accent text-bg;
+    transform: rotate(-45deg);
+  }
+
+  .marquee {
+    @apply flex w-max whitespace-nowrap will-change-transform;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(var(--fg) / 0.55);
   }
 }
 
-/** styles for public /animation.js */
-.animate {
+/* ---------------------------------------------------------------
+ * Header
+ * ------------------------------------------------------------- */
+header#header .header-inner {
+  transition: background-color 0.5s, border-color 0.5s, backdrop-filter 0.5s;
+  @apply border border-transparent;
+}
+header#header.scrolled .header-inner {
+  @apply bg-bg/70 border-line/10 backdrop-blur-xl;
+}
+
+/* ---------------------------------------------------------------
+ * Grain overlay
+ * ------------------------------------------------------------- */
+.grain {
+  @apply pointer-events-none fixed inset-0 z-[60] opacity-[0.05] dark:opacity-[0.07];
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------
+ * Custom cursor (pointer devices only)
+ * ------------------------------------------------------------- */
+.cursor {
+  @apply pointer-events-none fixed left-0 top-0 z-[70] hidden;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cursor {
+    @apply block;
+  }
+}
+.cursor-dot {
+  @apply absolute size-1.5 -ml-[3px] -mt-[3px] rounded-full bg-accent;
+}
+.cursor-ring {
+  @apply absolute size-9 -ml-[18px] -mt-[18px] rounded-full border border-fg/40;
+  @apply grid place-items-center;
+  transition: width 0.4s var(--ease-expo), height 0.4s var(--ease-expo), margin 0.4s var(--ease-expo),
+    background-color 0.3s, border-color 0.3s, opacity 0.3s;
+}
+.cursor.is-hover .cursor-ring {
+  @apply size-16 -ml-8 -mt-8 border-transparent bg-fg/10 backdrop-blur-[2px];
+}
+.cursor.has-label .cursor-ring {
+  @apply size-20 -ml-10 -mt-10 border-transparent bg-accent;
+}
+.cursor-label {
+  @apply font-mono text-[10px] uppercase tracking-[0.12em] text-bg opacity-0;
+  transition: opacity 0.2s;
+}
+.cursor.has-label .cursor-label {
+  @apply opacity-100;
+}
+.cursor.is-hidden {
+  @apply opacity-0;
+}
+
+/* ---------------------------------------------------------------
+ * Motion helpers (initial states set before JS runs)
+ * ------------------------------------------------------------- */
+html.js [data-reveal] {
   opacity: 0;
-  transform: translateY(50px);
-  transition: opacity 1s ease, transform 1s ease;
+}
+html.js [data-hero-item] {
+  opacity: 0;
+}
+html.js [data-split] {
+  visibility: hidden;
+}
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+html.intro-seen #loader {
+  display: none;
+}
+.split-line {
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
-.animate.show {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal],
+  html.js [data-hero-item] {
+    opacity: 1 !important;
+  }
+  html.js [data-split] {
+    visibility: visible !important;
+  }
 }
 
+/* ---------------------------------------------------------------
+ * Article typography
+ * ------------------------------------------------------------- */
+article {
+  @apply prose max-w-none pb-12;
+  --tw-prose-body: rgb(var(--fg) / 0.78);
+  --tw-prose-headings: rgb(var(--fg));
+  --tw-prose-lead: rgb(var(--fg) / 0.78);
+  --tw-prose-links: rgb(var(--fg));
+  --tw-prose-bold: rgb(var(--fg));
+  --tw-prose-counters: rgb(var(--muted));
+  --tw-prose-bullets: rgb(var(--accent));
+  --tw-prose-hr: rgb(var(--line) / 0.15);
+  --tw-prose-quotes: rgb(var(--fg));
+  --tw-prose-quote-borders: rgb(var(--accent));
+  --tw-prose-captions: rgb(var(--muted));
+  --tw-prose-code: rgb(var(--fg));
+  --tw-prose-pre-code: rgb(236 235 230);
+  --tw-prose-pre-bg: rgb(20 20 19);
+  --tw-prose-th-borders: rgb(var(--line) / 0.2);
+  --tw-prose-td-borders: rgb(var(--line) / 0.1);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+article :where(h1, h2, h3, h4) {
+  @apply font-serif font-normal tracking-tight;
+}
+article h2 {
+  @apply text-4xl mt-16 mb-5;
+}
+article h3 {
+  @apply text-3xl mt-12 mb-4;
+}
+article a {
+  @apply underline decoration-accent decoration-1 underline-offset-4;
+  transition: color 0.3s;
+}
+article a:hover {
+  @apply text-accent;
+}
+article blockquote {
+  @apply font-serif text-2xl not-italic leading-snug;
+}
 article img {
-  padding-top: 20px;
-  padding-bottom: 20px;
   display: block;
-  margin: 0 auto;
+  margin: 2.5rem auto;
+  border-radius: 1rem;
+}
+article :not(pre) > code {
+  @apply rounded bg-surface px-1.5 py-0.5 font-mono text-[0.85em] before:content-none after:content-none;
+}
+article pre {
+  @apply rounded-2xl border border-line/10;
 }
 
-/**
- * TWINKLE STARS
- */
-
- #twinkle-star.template {
-  @apply absolute -left-full; /* hide offscreen */
-}
-
-#twinkle-star.twinkle {
-  @apply animate-twinkle; /* defined in tailwind.config */
-}
-
-
-/**
- * Meteors
- */
-
-#meteors .shower {
-  @apply absolute inset-0 top-0;;
-  @apply left-1/2 -translate-x-1/2;
-  @apply w-screen aspect-square;
-}
-
-#meteors .meteor {
-  @apply animate-meteor; /* defined in tailwind.config */
-  @apply absolute top-1/2 left-1/2 w-px h-[75vh];
-  @apply bg-gradient-to-b from-white to-transparent;
-}
-
-#meteors .shower.ur {
-  @apply rotate-45;
-}
-
-#meteors .shower.dr {
-  @apply rotate-135;
-}
-
-#meteors .shower.dl {
-  @apply rotate-225;
-}
-
-#meteors .shower.ul {
-  @apply rotate-315;
-}
-
-.copy-cnt{
+/* ---------------------------------------------------------------
+ * Code copy button (public/js/copy.js)
+ * ------------------------------------------------------------- */
+.copy-cnt {
   @apply absolute w-full;
-  top:var(--copy-btn-margin);
+  top: var(--copy-btn-margin);
 }
 .copy-btn {
-  @apply  w-[30px] fixed;
-  left:calc(100% - var(--copy-btn-margin));
+  @apply w-[30px] fixed;
+  left: calc(100% - var(--copy-btn-margin));
   transform: translateX(-100%);
 }
-
 .copy-svg {
   @apply w-full aspect-square text-white opacity-70 hover:opacity-90;
 }

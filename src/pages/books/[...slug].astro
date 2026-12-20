@@ -23,12 +23,12 @@ const { title, summary } = book.data;
 
 <PageLayout title={title} description={summary}>
     <TopLayout>
-        <div class="animate">
+        <div class="contents">
             <ArticleTopLayout entry={book} />
         </div>
     </TopLayout>
     <BottomLayout>
-        <div class="animate">
+        <div data-reveal>
             <ArticleBottomLayout entry={book} />
         </div>
     </BottomLayout>

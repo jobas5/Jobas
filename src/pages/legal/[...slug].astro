@@ -40,18 +40,18 @@ const { Content } = await doc.render();
 
 <PageLayout title={title} description={`${title} for ${SITE.TITLE}`}>
   <TopLayout>
-    <div class="animate">
-      <div class="page-heading">
-        {title}
-      </div>
-      <p class="font-normal opacity-75">
-        Last updated: {formatDate(date)}
-      </p>
+    <div class="mx-auto max-w-5xl">
+      <p class="label" data-reveal>(Legal) — Last updated {formatDate(date)}</p>
+      <h1 class="mt-6 font-serif text-huge" data-split>{title}</h1>
     </div>
   </TopLayout>
   <BottomLayout>
-    <article class="animate">
-      <Content/>
-    </article>
+    <div class="mx-auto max-w-5xl border-t border-line/10 pt-10">
+      <div class="max-w-[46rem]" data-reveal>
+        <article>
+          <Content />
+        </article>
+      </div>
+    </div>
   </BottomLayout>
 </PageLayout>

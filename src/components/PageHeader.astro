@@ -1,0 +1,28 @@
+---
+import Container from "@components/Container.astro"
+
+type Props = {
+  index: string
+  title: string
+  description: string
+  count?: number
+}
+
+const { index, title, description, count } = Astro.props
+---
+
+<section class="pb-10 pt-36 md:pb-14 md:pt-48">
+  <Container>
+    <div class="label flex items-center justify-between" data-reveal>
+      <span>({index})</span>
+      <span>Jobas — Index</span>
+    </div>
+    <h1 class="mt-8 font-serif text-display" data-split>
+      {title}{typeof count === "number" && <sup class="ml-2 align-top font-mono text-[0.11em] tracking-normal text-accent">({String(count).padStart(2, "0")})</sup>}
+    </h1>
+    <div class="mt-12 grid gap-6 border-t border-line/10 pt-6 md:grid-cols-12">
+      <p class="label md:col-span-3" data-reveal>About this page</p>
+      <p class="text-xl leading-snug text-muted md:col-span-6 md:col-start-7" data-reveal>{description}</p>
+    </div>
+  </Container>
+</section>

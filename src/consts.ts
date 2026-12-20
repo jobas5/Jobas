@@ -8,6 +8,17 @@ export const SITE: Site = {
   DOMAIN: "https://jobas.pages.dev",
 }
 
+// Personal details used across the redesigned layout
+export const PROFILE = {
+  NAME: "Joni Bastian",
+  ROLE: "IT R&D — AI",
+  COMPANY: "PT Shimano Batam",
+  COMPANY_URL: "https://www.shimano.com/en/company/locations/sbm_id.html",
+  LOCATION: "Batam, Indonesia",
+  TIMEZONE: "Asia/Jakarta",
+  MEDIUM: "https://medium.com/@jobass0309",
+}
+
 // Books Page
 export const BOOKS: Page = {
   TITLE: "Books",
@@ -29,7 +40,7 @@ export const PROJECTS: Page = {
 // Search Page
 export const SEARCH: Page = {
   TITLE: "Search",
-  DESCRIPTION: "Search all posts and projects by keyword.",
+  DESCRIPTION: "Search every essay, book note and project by keyword.",
 }
 
 // Links

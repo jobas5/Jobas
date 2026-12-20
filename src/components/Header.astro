@@ -1,129 +1,76 @@
 ---
-import { SITE, LINKS } from "@consts";
-import { cn } from "@lib/utils";
-const { pathname } = Astro.url;
-const subpath = pathname.match(/[^/]+/g);
-import Container from "@components/Container.astro";
+import { SITE, LINKS } from "@consts"
+import { cn } from "@lib/utils"
+import Container from "@components/Container.astro"
+
+const { pathname } = Astro.url
+const subpath = pathname.match(/[^/]+/g)
+const isActive = (href: string) => pathname === href || "/" + subpath?.[0] === href
 ---
 
-<header id="header" class="fixed top-0 w-full h-16 z-50">
-  <Container size="md">
-    <div class="relative h-full w-full">
-      <div
-        class="absolute left-0 top-1/2 -translate-y-1/2 flex gap-1 font-semibold"
-      >
-        <a
-          href="/"
-          class="flex gap-1 text-current hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out"
-        >
-          <svg class="size-6 fill-current">
-            <use href=""></use>
-          </svg>
-          <div>
-            {SITE.TITLE}
-          </div>
-        </a>
-      </div>
+<header id="header" class="fixed inset-x-0 top-0 z-50 pt-3 md:pt-4">
+  <Container>
+    <div class="header-inner flex h-14 items-center justify-between rounded-full pl-5 pr-2">
+      <a href="/" class="group flex items-start gap-0.5 font-serif text-[1.65rem] leading-none tracking-tight" aria-label={`${SITE.TITLE} — home`}>
+        <span class="transition-colors duration-300 group-hover:text-accent">{SITE.TITLE}</span>
+        <span class="font-mono text-[9px] text-accent">®</span>
+      </a>
 
-      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <nav class="hidden md:flex items-center justify-center text-sm gap-1">
-          {
-            LINKS.map((LINK) => (
-              <a
-                href={LINK.HREF}
-                class={cn(
-                  "h-8 rounded-full px-3 text-current",
-                  "flex items-center justify-center",
-                  "transition-colors duration-300 ease-in-out",
-                  pathname === LINK.HREF || "/" + subpath?.[0] === LINK.HREF
-                    ? "bg-black dark:bg-white text-white dark:text-black"
-                    : "hover:bg-black/5 dark:hover:bg-white/20 hover:text-black dark:hover:text-white",
-                )}
-              >
-                {LINK.TEXT}
-              </a>
-            ))
-          }
-        </nav>
-      </div>
+      <nav data-nav class="relative hidden items-center text-[13px] md:flex" aria-label="Primary">
+        <span data-nav-pill class="pointer-events-none absolute left-0 top-0 h-full rounded-full bg-fg/[0.07] opacity-0" style="width:0"></span>
+        {
+          LINKS.map((LINK, i) => (
+            <a
+              href={LINK.HREF}
+              data-active={String(isActive(LINK.HREF))}
+              aria-current={isActive(LINK.HREF) ? "page" : undefined}
+              class={cn(
+                "relative z-10 flex h-9 items-center gap-1.5 rounded-full px-4 transition-colors duration-300",
+                isActive(LINK.HREF) ? "text-fg" : "text-muted hover:text-fg",
+              )}
+            >
+              <span class="font-mono text-[9px] text-muted">{String(i).padStart(2, "0")}</span>
+              {LINK.TEXT}
+              {isActive(LINK.HREF) && <span class="ml-0.5 size-1 rounded-full bg-accent" />}
+            </a>
+          ))
+        }
+      </nav>
 
-      <div class="buttons absolute right-0 top-1/2 -translate-y-1/2 flex gap-1">
+      <div class="flex items-center gap-1.5">
+        <div class="mr-3 hidden items-center gap-2 lg:flex label">
+          <span class="relative flex size-1.5">
+            <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60"></span>
+            <span class="relative inline-flex size-1.5 rounded-full bg-accent"></span>
+          </span>
+          BTM <span data-clock class="tabular-nums text-fg">--:--:--</span>
+        </div>
+
         <a
           href="/search"
-          aria-label={`Search blog posts and projects on ${SITE.TITLE}`}
-          class={cn(
-            "hidden md:flex",
-            "size-9 rounded-full p-2 items-center justify-center",
-            "bg-transparent hover:bg-black/5 dark:hover:bg-white/20",
-            "stroke-current hover:stroke-black hover:dark:stroke-white",
-            "border border-black/10 dark:border-white/25",
-            "transition-colors duration-300 ease-in-out",
-            pathname === "/search" || "/" + subpath?.[0] === "/search"
-              ? "pointer-events-none bg-black dark:bg-white text-white dark:text-black"
-              : "",
-          )}
+          aria-label={`Search posts and projects on ${SITE.TITLE}`}
+          class={cn("icon-btn hidden md:grid", isActive("/search") && "bg-fg text-bg border-fg")}
         >
-          <svg class="size-full">
-            <use href="/ui.svg#search"></use>
-          </svg>
+          <svg><use href="/ui.svg#search"></use></svg>
         </a>
 
-        <a
-          href="/rss.xml"
-          target="_blank"
-          aria-label={`Rss feed for ${SITE.TITLE}`}
-          class={cn(
-            "hidden md:flex",
-            "size-9 rounded-full p-2 items-center justify-center",
-            "bg-transparent hover:bg-black/5 dark:hover:bg-white/20",
-            "stroke-current hover:stroke-black hover:dark:stroke-white",
-            "border border-black/10 dark:border-white/25",
-            "transition-colors duration-300 ease-in-out",
-          )}
-        >
-          <svg class="size-full">
-            <use href="/ui.svg#rss"></use>
-          </svg>
-        </a>
-
-        <button
-          id="header-theme-button"
-          aria-label={`Toggle light and dark theme`}
-          class={cn(
-            "hidden md:flex",
-            "size-9 rounded-full p-2 items-center justify-center",
-            "bg-transparent hover:bg-black/5 dark:hover:bg-white/20",
-            "stroke-current hover:stroke-black hover:dark:stroke-white",
-            "border border-black/10 dark:border-white/25",
-            "transition-colors duration-300 ease-in-out",
-          )}
-        >
-          <svg class="size-full block dark:hidden">
-            <use href="/ui.svg#sun"></use>
-          </svg>
-          <svg class="size-full hidden dark:block">
-            <use href="/ui.svg#moon"></use>
-          </svg>
+        <button id="header-theme-button" aria-label="Toggle light and dark theme" class="icon-btn hidden md:grid">
+          <svg class="block dark:hidden"><use href="/ui.svg#sun"></use></svg>
+          <svg class="hidden dark:block"><use href="/ui.svg#moon"></use></svg>
         </button>
 
         <button
           id="header-drawer-button"
-          aria-label={`Toggle drawer open and closed`}
-          class={cn(
-            "flex md:hidden",
-            "size-9 rounded-full p-2 items-center justify-center",
-            "bg-transparent hover:bg-black/5 dark:hover:bg-white/20",
-            "stroke-current hover:stroke-black hover:dark:stroke-white",
-            "border border-black/10 dark:border-white/25",
-            "transition-colors duration-300 ease-in-out",
-          )}
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="drawer"
+          class="flex h-10 items-center gap-2 rounded-full border border-line/15 pl-4 pr-3 text-[13px] md:hidden"
         >
-          <svg id="drawer-open" class="size-full">
-            <use href="/ui.svg#menu"></use>
-          </svg>
-          <svg id="drawer-close" class="size-full">
-            <use href="/ui.svg#x"></use>
-          </svg>
+          <span class="menu-label">Menu</span>
+          <span class="relative block h-2.5 w-4">
+            <span class="bar absolute left-0 top-0 h-px w-full bg-current"></span>
+            <span class="bar absolute bottom-0 left-0 h-px w-full bg-current"></span>
+          </span>
         </button>
       </div>
     </div>
@@ -131,36 +78,13 @@ import Container from "@components/Container.astro";
 </header>
 
 <style>
-  #header-drawer-button > #drawer-open {
-    @apply block;
+  .bar {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
-
-  #header-drawer-button > #drawer-close {
-    @apply hidden;
+  #header-drawer-button.open .bar:first-child {
+    transform: translateY(4.5px) rotate(45deg);
   }
-
-  #header-drawer-button.open > #drawer-open {
-    @apply hidden;
-  }
-
-  #header-drawer-button.open > #drawer-close {
-    @apply block;
+  #header-drawer-button.open .bar:last-child {
+    transform: translateY(-4.5px) rotate(-45deg);
   }
 </style>
-
-<script is:inline>
-  function toggleDrawer() {
-    const drawer = document.getElementById("drawer");
-    const drawerButton = document.getElementById("header-drawer-button");
-    drawer?.classList.toggle("open");
-    drawerButton?.classList.toggle("open");
-  }
-
-  function initializeDrawerButton() {
-    const drawerButton = document.getElementById("header-drawer-button");
-    drawerButton?.addEventListener("click", toggleDrawer);
-  }
-
-  document.addEventListener("astro:after-swap", initializeDrawerButton);
-  initializeDrawerButton();
-</script>

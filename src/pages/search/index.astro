@@ -1,29 +1,23 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content"
+import { getCollection } from "astro:content"
 import PageLayout from "@layouts/PageLayout.astro"
-import TopLayout from "@layouts/TopLayout.astro"
-import BottomLayout from "@layouts/BottomLayout.astro"
+import PageHeader from "@components/PageHeader.astro"
+import Container from "@components/Container.astro"
 import Search from "@components/Search"
 import { SEARCH } from "@consts"
 
-const posts = (await getCollection("blog"))
-  .filter(post => !post.data.draft)
+const posts = (await getCollection("blog")).filter((e) => !e.data.draft)
+const projects = (await getCollection("projects")).filter((e) => !e.data.draft)
+const books = (await getCollection("books")).filter((e) => !e.data.draft)
 
-const projects = (await getCollection("projects"))
-  .filter(post => !post.data.draft)
-
-const data = [...posts, ...projects] as CollectionEntry<"blog">[]
+const data = [...posts, ...projects, ...books]
 ---
 
 <PageLayout title={SEARCH.TITLE} description={SEARCH.DESCRIPTION}>
-  <TopLayout>
-    <div class="animate page-heading">
-      {SEARCH.TITLE}
+  <PageHeader index="04 — Find" title={SEARCH.TITLE} description={SEARCH.DESCRIPTION} />
+  <Container class="pb-28">
+    <div data-reveal>
+      <Search client:load data={data} />
     </div>
-  </TopLayout>
-  <BottomLayout>
-    <div class="animate">
-      <Search client:load data={data}/>
-    </div>
-  </BottomLayout>
+  </Container>
 </PageLayout>

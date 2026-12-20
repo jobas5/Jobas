@@ -2,19 +2,24 @@
 import { cn } from "@lib/utils"
 
 type Props = {
-  size: "sm" | "md" | "lg" | "xl" | "2xl"
+  size?: "sm" | "md" | "lg" | "xl" | "2xl" | "full"
+  class?: string
 }
 
-const { size } = Astro.props;
+const { size = "full", class: className } = Astro.props
 ---
 
-<div class={cn(
-  "w-full h-full mx-auto px-5",
-  size === "sm" && "max-w-screen-sm",
-  size === "md" && "max-w-screen-md",
-  size === "lg" && "max-w-screen-lg",
-  size === "xl" && "max-w-screen-xl",
-  size === "2xl" && "max-w-screen-2xl",
-)}>
-  <slot/>
+<div
+  class={cn(
+    "w-full mx-auto px-5 md:px-10",
+    size === "sm" && "max-w-screen-sm",
+    size === "md" && "max-w-screen-md",
+    size === "lg" && "max-w-screen-lg",
+    size === "xl" && "max-w-screen-xl",
+    size === "2xl" && "max-w-screen-2xl",
+    size === "full" && "max-w-[1600px]",
+    className,
+  )}
+>
+  <slot />
 </div>

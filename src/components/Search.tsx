@@ -1,15 +1,19 @@
 import type { CollectionEntry } from "astro:content"
-import { createEffect, createSignal } from "solid-js"
+import { createEffect, createSignal, For, Show, on } from "solid-js"
 import Fuse from "fuse.js"
+import { animate, stagger } from "animejs"
 import ArrowCard from "@components/ArrowCard"
 
+type Entry = CollectionEntry<"blog"> | CollectionEntry<"projects"> | CollectionEntry<"books">
+
 type Props = {
-  data: CollectionEntry<"blog">[]
+  data: Entry[]
 }
 
-export default function Search({data}: Props) {
+export default function Search({ data }: Props) {
   const [query, setQuery] = createSignal("")
-  const [results, setResults] = createSignal<CollectionEntry<"blog">[]>([])
+  const [results, setResults] = createSignal<Entry[]>([])
+  let list: HTMLUListElement | undefined
 
   const fuse = new Fuse(data, {
     keys: ["slug", "data.title", "data.summary", "data.tags"],
@@ -19,40 +23,58 @@ export default function Search({data}: Props) {
   })
 
   createEffect(() => {
-    if (query().length < 2) {
-      setResults([])
-    } else {
-      setResults(fuse.search(query()).map((result) => result.item))
-    }
+    setResults(query().length < 2 ? [] : fuse.search(query()).map((r) => r.item))
   })
 
-  const onInput = (e: Event) => {
-    const target = e.target as HTMLInputElement
-    setQuery(target.value)
-  }
+  createEffect(
+    on(results, () =>
+      queueMicrotask(() => {
+        if (!list) return
+        animate(list.children, { opacity: [0, 1], y: [24, 0], duration: 800, delay: stagger(60), ease: "outExpo" })
+      }),
+    ),
+  )
 
   return (
     <div class="flex flex-col">
-      <div class="relative">
-        <input name="search" type="text" value={query()} onInput={onInput} autocomplete="off" spellcheck={false} placeholder="What are you looking for?" class="w-full px-2.5 py-1.5 pl-10 rounded outline-none text-black dark:text-white bg-black/5 dark:bg-white/15 border border-black/10 dark:border-white/20 focus:border-black focus:dark:border-white"/>
-        <svg class="absolute size-6 left-1.5 top-1/2 -translate-y-1/2 stroke-current">
-          <use href={`/ui.svg#search`}/>
+      <label class="group relative block border-b border-line/20 focus-within:border-fg transition-colors duration-500">
+        <span class="sr-only">Search</span>
+        <input
+          name="search"
+          type="text"
+          value={query()}
+          onInput={(e) => setQuery(e.currentTarget.value)}
+          autocomplete="off"
+          spellcheck={false}
+          autofocus
+          placeholder="Type to search…"
+          class="w-full bg-transparent py-6 pr-14 font-serif text-[clamp(2.5rem,6vw,5rem)] leading-none tracking-tight text-fg outline-none placeholder:text-muted/50"
+        />
+        <svg class="absolute right-1 top-1/2 size-8 -translate-y-1/2 stroke-current text-muted transition-colors group-focus-within:text-accent">
+          <use href="/ui.svg#search" />
         </svg>
+      </label>
+
+      <div class="label mt-6">
+        <Show
+          when={query().length >= 2}
+          fallback={<span>Search {data.length} essays, books and projects by title, summary or tag.</span>}
+        >
+          <span>
+            {String(results().length).padStart(2, "0")} results for “{query()}”
+          </span>
+        </Show>
       </div>
-      {(query().length >= 2 && results().length >= 1) && (
-        <div class="mt-12">
-          <div class="text-sm uppercase mb-2">
-            Found {results().length} results for {`'${query()}'`}
-          </div>
-          <ul class="flex flex-col gap-3">
-            {results().map(result => (
-              <li>
-                <ArrowCard entry={result} pill={true} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+
+      <ul ref={list} class="mt-10 border-b border-line/15" classList={{ "border-b-0": results().length === 0 }}>
+        <For each={results()}>
+          {(result, i) => (
+            <li>
+              <ArrowCard entry={result} index={i()} pill={true} />
+            </li>
+          )}
+        </For>
+      </ul>
     </div>
   )
 }

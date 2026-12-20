@@ -1,0 +1,77 @@
+---
+/**
+ * Intro loader, played once per browser session (anime.js timeline).
+ * Hidden immediately by CSS when `html.intro-seen` is set in BaseHead.
+ */
+const word = "JOBAS"
+---
+
+<div
+  id="loader"
+  class="fixed inset-0 z-[80] bg-fg text-bg flex flex-col justify-between p-6 md:p-10"
+  style="clip-path: inset(0% 0% 0% 0%)"
+  aria-hidden="true"
+>
+  <div class="flex justify-between font-mono text-[11px] uppercase tracking-[0.14em] opacity-60">
+    <span>Portfolio / Journal</span>
+    <span>Batam, ID</span>
+  </div>
+
+  <div class="flex items-end justify-between gap-6">
+    <div class="font-serif text-[clamp(4rem,18vw,16rem)] leading-[0.8] tracking-[-0.04em] flex overflow-hidden">
+      {word.split("").map((c) => <span class="loader-char inline-block" style="transform: translateY(110%)">{c}</span>)}
+    </div>
+    <div class="font-mono text-sm md:text-base tabular-nums pb-2" id="loader-count">000</div>
+  </div>
+
+  <div class="h-px w-full bg-bg/20 overflow-hidden">
+    <div id="loader-bar" class="h-full w-full bg-accent origin-left" style="transform: scaleX(0)"></div>
+  </div>
+</div>
+
+<script>
+  import { createTimeline, stagger } from "animejs"
+  import { markReady, prefersReducedMotion } from "@scripts/ready"
+
+  const root = document.documentElement
+  const loader = document.getElementById("loader")
+
+  if (!loader || root.classList.contains("intro-seen") || prefersReducedMotion()) {
+    loader?.remove()
+    markReady()
+  } else {
+    try {
+      sessionStorage.setItem("jobas:intro", "1")
+    } catch {}
+    root.classList.add("is-loading")
+
+    const chars = loader.querySelectorAll(".loader-char")
+    const count = document.getElementById("loader-count")!
+    const bar = document.getElementById("loader-bar")!
+    const progress = { v: 0 }
+
+    createTimeline({
+      onComplete: () => loader.remove(),
+    })
+      .add(chars, { y: ["110%", "0%"], duration: 1100, delay: stagger(60), ease: "outExpo" })
+      .add(
+        progress,
+        {
+          v: 100,
+          duration: 1700,
+          ease: "inOutQuart",
+          onUpdate: () => {
+            count.textContent = String(Math.round(progress.v)).padStart(3, "0")
+            bar.style.transform = `scaleX(${progress.v / 100})`
+          },
+        },
+        200,
+      )
+      .add(chars, { y: "-110%", duration: 700, delay: stagger(40), ease: "inExpo" })
+      .call(() => {
+        root.classList.remove("is-loading")
+        markReady()
+      }, "+=0")
+      .add(loader, { clipPath: ["inset(0% 0% 0% 0%)", "inset(0% 0% 100% 0%)"], duration: 1100, ease: "inOutExpo" }, "-=150")
+  }
+</script>

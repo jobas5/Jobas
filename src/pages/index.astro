@@ -1,334 +1,312 @@
 ---
-import { getCollection } from "astro:content";
-import PageLayout from "@layouts/PageLayout.astro";
-import Link from "@components/Link.astro";
-import ArrowCard from "@components/ArrowCard";
-import StackCard from "@components/StackCard.astro";
+import { getCollection } from "astro:content"
+import PageLayout from "@layouts/PageLayout.astro"
+import Container from "@components/Container.astro"
+import ArrowCard from "@components/ArrowCard"
+import CompactRow from "@components/CompactRow.astro"
+import Arrow from "@components/Arrow.astro"
+import { SITE, PROFILE } from "@consts"
 
-import { SITE, SOCIALS } from "@consts";
-import TwinklingStars from "@components/TwinklingStars.astro";
-import MeteorShower from "@components/MeteorShower.astro";
+const byDate = <T extends { data: { date: Date; draft?: boolean } }>(items: T[]) =>
+  items.filter((i) => !i.data.draft).sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
 
-const books = (await getCollection("books"))
-  .filter((book) => !book.data.draft)
-  .sort(
-    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
-  )
-  .slice(0, 3);
+const books = byDate(await getCollection("books"))
+const posts = byDate(await getCollection("blog"))
+const projects = byDate(await getCollection("projects"))
 
-const posts = (await getCollection("blog"))
-  .filter((post) => !post.data.draft)
-  .sort(
-    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
-  )
-  .slice(0, 3);
+const topics = [
+  "Artificial Intelligence",
+  "Machine Learning",
+  "Data Visualization",
+  "Application Testing",
+  "Books & Notes",
+  "Writing",
+]
 
-const projects = (await getCollection("projects"))
-  .filter((project) => !project.data.draft)
-  .sort(
-    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
-  )
-  .slice(0, 3);
-
-const stack = [
+const capabilities = [
   {
-    text: "Astro",
-    icon: "astro",
-    href: "https://astro.build",
+    title: "AI & Machine Learning",
+    text: "Coding in Python since college. Today I research and build AI that solves real problems in an R&D team.",
+    tools: ["Python", "ML", "Data analysis"],
   },
   {
-    text: "Javascript",
-    icon: "javascript",
-    href: "https://www.javascript.com",
+    title: "Data Visualization",
+    text: "Turning messy data into dashboards people actually read.",
+    tools: ["Tableau", "Power BI", "Looker Studio", "Dash-Plotly"],
   },
   {
-    text: "Typescript",
-    icon: "typescript",
-    href: "https://www.typescriptlang.org",
+    title: "Application Testing",
+    text: "Breaking apps on purpose, so they do what they promise when it matters.",
+    tools: ["QA", "Testing"],
   },
   {
-    text: "Tailwind",
-    icon: "tailwind",
-    href: "https://tailwindcss.com",
+    title: "Web & Software",
+    text: "Building websites with Astro and SvelteKit, and exploring networking as it relates to my work.",
+    tools: ["Astro", "SvelteKit", "Networking"],
   },
-];
+]
 ---
 
 <PageLayout title="Home" description={SITE.DESCRIPTION}>
-  <!-- Light Mode: Particles -->
-  <div class="absolute inset-0 block dark:hidden">
-    <div id="particles1" class="fixed inset-0"></div>
-    <div id="particles2" class="fixed inset-0"></div>
-    <div id="particles3" class="fixed inset-0"></div>
-  </div>
+  <!-- ============================== HERO ============================== -->
+  <section id="hero" data-hero class="relative isolate h-[100svh] min-h-[640px] overflow-hidden bg-bg">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgb(var(--accent)/0.12),transparent_55%)]"></div>
+    <canvas id="hero-canvas" class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
 
-  <!-- Dark Theme: Stars -->
-  <div class="absolute inset-0 bg-black hidden dark:block">
-    <div id="stars1" class="fixed inset-0"></div>
-    <div id="stars2" class="fixed inset-0"></div>
-    <div id="stars3" class="fixed inset-0"></div>
-  </div>
-
-  <!-- Dark Theme: Twinkling Stars / Metors -->
-  <div id="galaxy" class="fixed inset-0">
-    <div class="hidden dark:block">
-      <TwinklingStars />
-      <MeteorShower />
-    </div>
-  </div>
-
-  <script is:inline src="/js/bg.js"></script>
-
-  <!-- HERO -->
-  <section class="relative h-screen w-full">
-    <div
-      id="planetcont"
-      class="animate absolute inset-0 top-1/4 overflow-hidden"
-    >
-      <div
-        id="crescent"
-        class="absolute top-0 left-1/2 -translate-x-1/2 w-[250vw] min-h-[100vh] aspect-square rounded-full p-[1px] bg-gradient-to-b from-black/25 dark:from-white/75 from-0% to-transparent to-5%"
-      >
-        <div
-          id="planet"
-          class="w-full h-full bg-white dark:bg-black rounded-full p-[1px] overflow-hidden flex justify-center"
-        >
-          <div
-            id="blur"
-            class="w-full h-20 rounded-full bg-neutral-900/25 dark:bg-white/25 blur-3xl"
-          >
-          </div>
-        </div>
+    <Container class="relative flex h-full flex-col justify-between pb-8 pt-28 md:pb-10 md:pt-32">
+      <div class="label grid grid-cols-2 gap-4 md:grid-cols-4">
+        <span data-hero-item>(Portfolio &amp; Journal)</span>
+        <span data-hero-item class="text-right md:text-left">Based in {PROFILE.LOCATION}</span>
+        <span data-hero-item class="hidden lg:block">{PROFILE.ROLE} @ {PROFILE.COMPANY}</span>
+        <a href="#about" data-hero-item class="hidden items-center justify-end gap-2 hover:text-fg md:flex">
+          Scroll to explore
+          <span class="relative block h-6 w-px overflow-hidden bg-line/20">
+            <span class="scroll-cue absolute inset-x-0 top-0 h-1/2 bg-accent"></span>
+          </span>
+        </a>
       </div>
-    </div>
-    <div
-      class="animate absolute h-full w-full flex items-center justify-center"
-    >
-      <div class="relative w-full flex items-center justify-center">
-        <div class="pt-5 px-5 pb-2 text-center">
-          <img
-            src="/self-photo.png"
-            alt=""
-            class="mx-auto mb-10 h-52 w-52 rounded-full border object-cover shadow-sm backdrop-blur-sm backdrop-filter"
-          />
-          <p
-            class="animated text-lg md:text-xl lg:text-2xl font-semibold opacity-75"
-          >
-            Hello, Jobas here... 👋
+
+      <div>
+        <p class="label mb-5" data-hero-item>Hello, Jobas here 👋</p>
+        <h1 data-hero-title class="font-serif text-display text-white mix-blend-difference">
+          <span class="block">Joni</span>
+          <span class="block pl-[14vw] italic">Bastian</span>
+        </h1>
+
+        <div class="mt-8 grid items-end gap-6 md:mt-10 md:grid-cols-12">
+          <p class="max-w-md text-lg leading-snug text-muted md:col-span-5 md:text-xl" data-hero-item>
+            IT R&amp;D at
+            <a href={PROFILE.COMPANY_URL} target="_blank" rel="noopener" class="text-fg link-underline">{PROFILE.COMPANY}</a>,
+            mostly in AI, sometimes testing applications. I write about life, books, tech and the things I build.
           </p>
-          <p class="animated text-sm md:text-base lg:text-lg opacity-75">
-            An IT RnD at <Link
-              href="https://www.shimano.com/en/company/locations/sbm_id.html"
-              >PT Shimano Batam</Link
-            > especially in AI and sometimes do Application Testing.
-          </p>
-          <p class="mt-5">
-            I share and write about life, books, techs, projects, and everything
-            in my mind 👩‍💻.
-          </p>
-          <div
-            id="ctaButtons"
-            class="animated flex flex-wrap gap-4 justify-center mt-5"
-          >
-            <a
-              href="/books"
-              class="py-2 px-4 rounded truncate text-xs md:text-sm lg:text-base bg-black dark:bg-white text-white dark:text-black hover:opacity-75 blend"
-            >
-              Books I read
+          <div class="flex flex-wrap gap-3 md:col-span-7 md:justify-end" data-hero-item>
+            <a href="/projects" class="btn btn-solid" data-magnetic="0.3">
+              See projects <span class="btn-icon"><Arrow class="size-3.5" /></span>
             </a>
-            <a
-              href="/blog"
-              class="py-2 px-4 rounded truncate text-xs md:text-sm lg:text-base bg-black dark:bg-white text-white dark:text-black hover:opacity-75 blend"
-            >
-              Read my blogs
-            </a>
-            <a
-              href="/projects"
-              class="py-2 px-4 rounded truncate text-xs md:text-sm lg:text-base bg-black dark:bg-white text-white dark:text-black hover:opacity-75 blend"
-            >
-              My Projects
+            <a href="/blog" class="btn" data-magnetic="0.3">
+              Read the journal <span class="btn-icon"><Arrow class="size-3.5" /></span>
             </a>
           </div>
         </div>
       </div>
+    </Container>
+  </section>
+
+  <!-- ============================== MARQUEE ============================== -->
+  <section class="overflow-hidden border-y border-line/10 py-6 md:py-8" data-marquee data-duration="38" aria-label="Topics">
+    <div class="marquee">
+      {
+        [0, 1].map((copy) => (
+          <div class="flex shrink-0 items-center" aria-hidden={copy === 1 ? "true" : undefined}>
+            {topics.map((t, i) => (
+              <>
+                <span class:list={["px-6 font-serif text-5xl leading-none md:px-10 md:text-7xl", i % 2 === 1 ? "italic text-outline" : ""]}>{t}</span>
+                <span class="text-xl text-accent md:text-2xl">✦</span>
+              </>
+            ))}
+          </div>
+        ))
+      }
     </div>
   </section>
 
-  <div class="relative bg-white dark:bg-black">
-    <div class="mx-auto max-w-screen-sm p-5 space-y-8">
-      <!-- About Section -->
-      <section class="animate">
-        <article>
-          <p class="text-justify">
-            I love solving problems through AI and have been coding in Python
-            since college. Currently, I’m learning to build websites using Astro
-            and Svelte-Kit(for my work project). In addition to that, I’m also
-            exploring networking, as it relates to my work.
-          </p>
-          <p class="text-justify">
-            Since my college days, I’ve been using Python for data analysis and
-            machine learning. I also have experience in data visualization using
-            Tableau, Power BI, Looker Studio, and Python-based tools like
-            Dash-Plotly. Now I also intresed in soft-eng things 🤣.
-          </p>
-          <p class="text-justify">
-            It might seem like I know a lot of different things, making me a
-            generalist, but I enjoy diving deep into the topics I’m passionate
-            about. I believe it's perfectly fine to be a generalist while also
-            specializing in areas that truly interest me.
-          </p>
-          <p class="text-justify">
-            I also love reading books—mainly on self-improvement, business, and
-            technology. I enjoy writing book reviews and sharing my insights
-            with others. Beyond that, I also write about my life experiences,
-            thoughts, and the projects I’ve worked on. Stay tuned—I'll finish
-            writing and post it soon!
-          </p>
-          <p class="text-justify">
-            I hope my thoughts, reviews, and blogs can provide valuable insights
-            to you all! Feel free to reach out to me if you have any questions
-            or just want to chat—you can connect with me via email or social
-            media.
-          </p>
-          <p class="text-justify">
-            You can read all my writings here in Bahasa Indonesia on <Link
-              href="https://medium.com/@jobass0309">Medium</Link
-            >
-          </p>
-        </article>
-      </section>
+  <!-- ============================== ABOUT ============================== -->
+  <section id="about" class="py-28 md:py-40">
+    <Container>
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-3">
+          <p class="label md:sticky md:top-28" data-reveal>(01) — About</p>
+        </div>
+        <p class="font-serif text-statement md:col-span-9" data-scrub-words>
+          I solve problems with AI, read more books than my shelf can hold, and write about everything in between —
+          a generalist who loves going deep on the things that matter to me.
+        </p>
+      </div>
 
-      <!-- Books Preview Section -->
-      <section class="animate">
-        <div class="space-y-4">
-          <div class="flex justify-between">
-            <p class="font-semibold text-black dark:text-white">Recent Reads</p>
-            <a
-              href="/blog"
-              class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend"
-            >
-              <span
-                class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend"
-              >
-                All Books
-              </span>
+      <div class="mt-20 grid gap-12 md:mt-28 md:grid-cols-12 md:gap-6">
+        <figure class="md:col-span-4">
+          <div data-clip class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface">
+            <img
+              src="/self-photo.png"
+              alt={`Portrait of ${PROFILE.NAME}`}
+              loading="lazy"
+              class="h-full w-full object-cover object-top grayscale transition-[filter] duration-700 hover:grayscale-0"
+            />
+          </div>
+          <figcaption class="label mt-3 flex justify-between">
+            <span>{PROFILE.NAME}</span><span>Batam, ID</span>
+          </figcaption>
+        </figure>
+
+        <div class="space-y-6 text-lg leading-relaxed text-muted md:col-span-6 md:col-start-6 md:pt-2">
+          <p data-reveal>
+            I love solving problems through AI and have been coding in Python since college, using it for data
+            analysis and machine learning. I also work with data visualization in Tableau, Power BI, Looker Studio and
+            Python tools like Dash-Plotly, and lately I've been getting into software engineering too.
+          </p>
+          <p data-reveal>
+            That might make me sound like a generalist. I think that's fine, as long as I go deep on the topics I
+            really care about.
+          </p>
+          <p data-reveal>
+            I also love books, mainly self-improvement, business and technology. I write reviews and notes on them,
+            alongside essays about life, my thoughts, and the projects I've worked on. I hope they're useful to you.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-4" data-reveal>
+            <a href={PROFILE.MEDIUM} target="_blank" rel="noopener" class="btn" data-magnetic="0.25">
+              Read me in Bahasa on Medium <span class="btn-icon"><Arrow class="size-3.5" /></span>
             </a>
           </div>
-          <ul class="space-y-4">
-            {
-              books.map((book) => (
-                <li>
-                  <ArrowCard entry={book} />
-                </li>
-              ))
-            }
-          </ul>
         </div>
-      </section>
+      </div>
+    </Container>
+  </section>
 
-      <!-- Blog Preview Section -->
-      <section class="animate">
-        <div class="space-y-4">
-          <div class="flex justify-between">
-            <p class="font-semibold text-black dark:text-white">Recent Posts</p>
-            <a
-              href="/blog"
-              class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend"
-            >
-              <span
-                class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend"
-              >
-                All blogs
+  <!-- ============================== CAPABILITIES ============================== -->
+  <section class="pb-28 md:pb-40">
+    <Container>
+      <div class="flex items-end justify-between gap-6 pb-10">
+        <h2 class="font-serif text-huge" data-split>What I <em>do</em></h2>
+        <p class="label hidden md:block" data-reveal>(02) — Capabilities</p>
+      </div>
+      <ul class="border-b border-line/15">
+        {
+          capabilities.map((c, i) => (
+            <li class="group grid gap-4 border-t border-line/15 py-8 md:grid-cols-12 md:py-10" data-reveal>
+              <span class="font-mono text-[11px] text-muted transition-colors group-hover:text-accent md:col-span-1 md:pt-3">
+                {String(i + 1).padStart(2, "0")}
               </span>
-            </a>
+              <h3 class="font-serif text-4xl leading-none tracking-tight transition-transform duration-700 ease-expo group-hover:translate-x-3 md:col-span-5 md:text-5xl">
+                {c.title}
+              </h3>
+              <p class="text-muted md:col-span-3 md:pt-2">{c.text}</p>
+              <ul class="flex flex-wrap content-start gap-1.5 md:col-span-3 md:justify-end md:pt-2">
+                {c.tools.map((t) => <li class="tag">{t}</li>)}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </section>
+
+  <!-- ============================== WORK ============================== -->
+  {
+    projects.length > 0 && (
+      <section class="pb-28 md:pb-40">
+        <Container>
+          <div class="flex flex-wrap items-end justify-between gap-6 pb-10">
+            <h2 class="font-serif text-huge" data-split>
+              Selected <em>work</em>
+              <sup class="align-top font-mono text-[0.13em] tracking-normal text-accent">
+                (<span data-count={projects.length}>{projects.length}</span>)
+              </sup>
+            </h2>
+            <a href="/projects" class="label link-underline text-fg" data-reveal>All projects →</a>
           </div>
-          <ul class="space-y-4">
-            {
-              posts.map((post) => (
-                <li>
-                  <ArrowCard entry={post} />
-                </li>
-              ))
-            }
+          <ul class="border-b border-line/15" data-reveal>
+            {projects.slice(0, 4).map((p, i) => (
+              <li>
+                <ArrowCard entry={p} index={i} />
+              </li>
+            ))}
           </ul>
-        </div>
+        </Container>
       </section>
+    )
+  }
 
-      <!-- Project Preview Section -->
-      <section class="animate">
-        <div class="space-y-4">
-          <div class="flex justify-between">
-            <p class="font-semibold text-black dark:text-white">
-              Recent Projects
-            </p>
-            <a
-              href="/projects"
-              class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend"
-            >
-              <span
-                class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend"
-              >
-                All projects
-              </span>
-            </a>
+  <!-- ============================== JOURNAL ============================== -->
+  <section class="pb-28 md:pb-40">
+    <Container>
+      <div class="flex flex-wrap items-end justify-between gap-6 pb-12">
+        <h2 class="font-serif text-huge" data-split>The <em>journal</em></h2>
+        <p class="label hidden md:block" data-reveal>(04) — Writing &amp; reading</p>
+      </div>
+
+      <div class="grid gap-16 md:grid-cols-2 md:gap-10 lg:gap-20">
+        <div data-reveal>
+          <div class="label mb-4 flex justify-between">
+            <span>Writing — (<span data-count={posts.length}>{posts.length}</span>)</span>
+            <a href="/blog" class="link-underline text-fg">All essays →</a>
           </div>
-          <ul class="space-y-4">
-            {
-              projects.map((project) => (
-                <li>
-                  <ArrowCard entry={project} />
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </section>
-
-      <!-- Tech Stack Section -->
-      <section class="animate">
-        <div class="space-y-4">
-          <div>
-            This website built using template from <Link
-              href="https://github.com/markhorn-dev/astro-sphere/"
-              >Markhorn-Dev</Link
-            >, and ispired from my friend<Link href="https://www.danils.xyz/"
-              >Danil</Link
-            >
+          <div class="border-b border-line/15">
+            {posts.slice(0, 3).map((p) => <CompactRow entry={p} />)}
           </div>
         </div>
-      </section>
-
-      <!-- Contact Section -->
-      <section class="animate">
-        <div>
-          <p class="font-semibold text-black dark:text-white">Let's Connect</p>
-          <p>Reach out to me via email or on social media.</p>
-          <div class="grid grid-cols-4 gap-y-2 mt-4 auto-cols-min">
-            {
-              SOCIALS.map((social) => (
-                <>
-                  <div class="col-span-1 flex items-center gap-1">
-                    <span class="whitespace-nowrap truncate">
-                      {social.NAME}
-                    </span>
-                  </div>
-                  <div class="col-span-3 truncate">
-                    <a
-                      href={social.HREF}
-                      target="_blank"
-                      class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend"
-                    >
-                      <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
-                        {social.TEXT}
-                      </span>
-                    </a>
-                  </div>
-                </>
-              ))
-            }
+        <div data-reveal>
+          <div class="label mb-4 flex justify-between">
+            <span>Reading — (<span data-count={books.length}>{books.length}</span>)</span>
+            <a href="/books" class="link-underline text-fg">All books →</a>
+          </div>
+          <div class="border-b border-line/15">
+            {books.slice(0, 3).map((b) => <CompactRow entry={b} />)}
           </div>
         </div>
-      </section>
-    </div>
-  </div>
+      </div>
+    </Container>
+  </section>
 </PageLayout>
+
+<style>
+  .scroll-cue {
+    animation: cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes cue {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+  }
+  html.js [data-hero-title] {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js [data-hero-title] { visibility: visible; }
+    .scroll-cue { animation: none; }
+  }
+</style>
+
+<script>
+  import gsap from "gsap"
+  import { SplitText } from "gsap/SplitText"
+  import { ScrollTrigger } from "gsap/ScrollTrigger"
+  import { onReady, prefersReducedMotion } from "@scripts/ready"
+
+  gsap.registerPlugin(SplitText, ScrollTrigger)
+
+  const reduced = prefersReducedMotion()
+  const hero = document.getElementById("hero")!
+  const canvas = document.getElementById("hero-canvas") as HTMLCanvasElement | null
+  const title = hero.querySelector<HTMLElement>("[data-hero-title]")!
+  const items = hero.querySelectorAll<HTMLElement>("[data-hero-item]")
+  // Three.js is loaded lazily so it never blocks the rest of the page
+  const scenePromise = canvas
+    ? import("@scripts/hero-scene").then((m) => m.createHeroScene(canvas, reduced)).catch(() => null)
+    : Promise.resolve(null)
+
+  Promise.all([document.fonts.ready, scenePromise]).then(([, scene]) =>
+    onReady(() => {
+      gsap.set(title, { visibility: "visible" })
+      if (reduced) {
+        gsap.set(items, { opacity: 1 })
+        return
+      }
+      const split = SplitText.create(title, { type: "lines,chars", mask: "lines" })
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } })
+      if (scene) tl.add(scene.setIntro(), 0)
+      tl.from(split.chars, { yPercent: 115, rotate: 6, duration: 1.6, stagger: 0.04 }, 0.15).fromTo(
+        items,
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 1.3, stagger: 0.07 },
+        0.6,
+      )
+
+      // Title drifts slower than the page while scrolling out of the hero.
+      // (Transform the h1 itself only — transforming an ancestor would isolate its blend mode.)
+      gsap.to(title, {
+        yPercent: -35,
+        ease: "none",
+        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
+      })
+    }),
+  )
+</script>
