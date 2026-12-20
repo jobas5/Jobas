@@ -22,7 +22,7 @@ const blog = defineCollection({
   }),
 })
 
-const projects = defineCollection({
+const lab = defineCollection({
   type: "content",
   schema: z.object({
     title: z.string(),
@@ -43,4 +43,4 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { books, blog, projects, legal }
+export const collections = { books, blog, lab, legal }

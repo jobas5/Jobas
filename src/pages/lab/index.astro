@@ -4,20 +4,20 @@ import PageLayout from "@layouts/PageLayout.astro"
 import PageHeader from "@components/PageHeader.astro"
 import Container from "@components/Container.astro"
 import FilterList from "@components/FilterList"
-import { PROJECTS } from "@consts"
+import { LAB } from "@consts"
 
-const entries = (await getCollection("projects"))
+const entries = (await getCollection("lab"))
   .filter((e) => !e.data.draft)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
 
 const tags = [...new Set(entries.flatMap((e) => e.data.tags))].sort((a, b) => a.localeCompare(b))
 ---
 
-<PageLayout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
-  <PageHeader index="01 — Work" title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION} count={entries.length} />
+<PageLayout title={LAB.TITLE} description={LAB.DESCRIPTION}>
+  <PageHeader index="03 — Lab" title={LAB.TITLE} description={LAB.DESCRIPTION} count={entries.length} />
   <Container class="pb-28">
     <div data-reveal>
-      <FilterList client:load tags={tags} data={entries} noun="projects" />
+      <FilterList client:load tags={tags} data={entries} noun="entries" />
     </div>
   </Container>
 </PageLayout>

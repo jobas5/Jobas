@@ -1,0 +1,3 @@
+# "Projects" was renamed to "Lab" (Cloudflare Pages permanent redirects)
+/projects        /lab         301
+/projects/*      /lab/:splat  301

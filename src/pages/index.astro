@@ -12,7 +12,7 @@ const byDate = <T extends { data: { date: Date; draft?: boolean } }>(items: T[])
 
 const books = byDate(await getCollection("books"))
 const posts = byDate(await getCollection("blog"))
-const projects = byDate(await getCollection("projects"))
+const lab = byDate(await getCollection("lab"))
 
 const topics = [
   "Artificial Intelligence",
@@ -80,8 +80,8 @@ const capabilities = [
             mostly in AI, sometimes testing applications. I write about life, books, tech and the things I build.
           </p>
           <div class="flex flex-wrap gap-3 md:col-span-7 md:justify-end" data-hero-item>
-            <a href="/projects" class="btn btn-solid" data-magnetic="0.3">
-              See projects <span class="btn-icon"><Arrow class="size-3.5" /></span>
+            <a href="/lab" class="btn btn-solid" data-magnetic="0.3">
+              Visit the lab <span class="btn-icon"><Arrow class="size-3.5" /></span>
             </a>
             <a href="/blog" class="btn" data-magnetic="0.3">
               Read the journal <span class="btn-icon"><Arrow class="size-3.5" /></span>
@@ -192,20 +192,20 @@ const capabilities = [
 
   <!-- ============================== WORK ============================== -->
   {
-    projects.length > 0 && (
+    lab.length > 0 && (
       <section class="pb-28 md:pb-40">
         <Container>
           <div class="flex flex-wrap items-end justify-between gap-6 pb-10">
             <h2 class="font-serif text-huge" data-split>
-              Selected <em>work</em>
+              From the <em>lab</em>
               <sup class="align-top font-mono text-[0.13em] tracking-normal text-accent">
-                (<span data-count={projects.length}>{projects.length}</span>)
+                (<span data-count={lab.length}>{lab.length}</span>)
               </sup>
             </h2>
-            <a href="/projects" class="label link-underline text-fg" data-reveal>All projects →</a>
+            <a href="/lab" class="label link-underline text-fg" data-reveal>Enter the lab →</a>
           </div>
           <ul class="border-b border-line/15" data-reveal>
-            {projects.slice(0, 4).map((p, i) => (
+            {lab.slice(0, 4).map((p, i) => (
               <li>
                 <ArrowCard entry={p} index={i} />
               </li>

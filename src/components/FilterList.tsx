@@ -4,7 +4,7 @@ import { animate, stagger } from "animejs"
 import ArrowCard from "@components/ArrowCard"
 import { cn } from "@lib/utils"
 
-type Entry = CollectionEntry<"blog"> | CollectionEntry<"projects"> | CollectionEntry<"books">
+type Entry = CollectionEntry<"blog"> | CollectionEntry<"lab"> | CollectionEntry<"books">
 
 type Props = {
   tags: string[]
@@ -12,7 +12,7 @@ type Props = {
   noun: string
 }
 
-/** Tag-filterable editorial list, shared by Blog, Books and Projects. */
+/** Tag-filterable editorial list, shared by Blog, Books and Lab. */
 export default function FilterList({ data, tags, noun }: Props) {
   const [filter, setFilter] = createSignal(new Set<string>())
   let list: HTMLUListElement | undefined

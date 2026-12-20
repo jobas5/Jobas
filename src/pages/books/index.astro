@@ -14,7 +14,7 @@ const tags = [...new Set(entries.flatMap((e) => e.data.tags))].sort((a, b) => a.
 ---
 
 <PageLayout title={BOOKS.TITLE} description={BOOKS.DESCRIPTION}>
-  <PageHeader index="03 — Reading" title={BOOKS.TITLE} description={BOOKS.DESCRIPTION} count={entries.length} />
+  <PageHeader index="01 — Reading" title={BOOKS.TITLE} description={BOOKS.DESCRIPTION} count={entries.length} />
   <Container class="pb-28">
     <div data-reveal>
       <FilterList client:load tags={tags} data={entries} noun="books" />

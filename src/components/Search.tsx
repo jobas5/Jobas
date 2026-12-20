@@ -4,7 +4,7 @@ import Fuse from "fuse.js"
 import { animate, stagger } from "animejs"
 import ArrowCard from "@components/ArrowCard"
 
-type Entry = CollectionEntry<"blog"> | CollectionEntry<"projects"> | CollectionEntry<"books">
+type Entry = CollectionEntry<"blog"> | CollectionEntry<"lab"> | CollectionEntry<"books">
 
 type Props = {
   data: Entry[]
@@ -58,7 +58,7 @@ export default function Search({ data }: Props) {
       <div class="label mt-6">
         <Show
           when={query().length >= 2}
-          fallback={<span>Search {data.length} essays, books and projects by title, summary or tag.</span>}
+          fallback={<span>Search {data.length} essays, books and lab entries by title, summary or tag.</span>}
         >
           <span>
             {String(results().length).padStart(2, "0")} results for “{query()}”

@@ -2,12 +2,12 @@ import { formatDate } from "@lib/utils"
 import type { CollectionEntry } from "astro:content"
 
 type Props = {
-  entry: CollectionEntry<"blog"> | CollectionEntry<"projects"> | CollectionEntry<"books">
+  entry: CollectionEntry<"blog"> | CollectionEntry<"lab"> | CollectionEntry<"books">
   index?: number
   pill?: boolean
 }
 
-const KIND: Record<string, string> = { blog: "Essay", projects: "Project", books: "Book" }
+const KIND: Record<string, string> = { blog: "Essay", lab: "Lab", books: "Book" }
 
 /** Editorial list row: index · title + summary · tags · date + arrow */
 export default function ArrowCard({ entry, index, pill }: Props) {

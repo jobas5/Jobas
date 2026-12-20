@@ -157,7 +157,7 @@ html.lenis body {
     @apply font-mono text-[10px] uppercase tracking-[0.12em] text-muted;
   }
 
-  /* Editorial list row used by projects/blog/books */
+  /* Editorial list row used by lab/blog/books */
   .entry-row {
     @apply relative block border-t border-line/15 overflow-hidden;
     isolation: isolate;

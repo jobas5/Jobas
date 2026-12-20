@@ -48,7 +48,7 @@ const isActive = (href: string) => pathname === href || "/" + subpath?.[0] === h
 
         <a
           href="/search"
-          aria-label={`Search posts and projects on ${SITE.TITLE}`}
+          aria-label={`Search posts, books and lab entries on ${SITE.TITLE}`}
           class={cn("icon-btn hidden md:grid", isActive("/search") && "bg-fg text-bg border-fg")}
         >
           <svg><use href="/ui.svg#search"></use></svg>

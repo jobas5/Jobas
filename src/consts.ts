@@ -31,16 +31,16 @@ export const BLOG: Page = {
   DESCRIPTION: "Writing on topics I am passionate about.",
 }
 
-// Projects Page 
-export const PROJECTS: Page = {
-  TITLE: "Projects",
-  DESCRIPTION: "Recent projects I have worked on.",
+// Lab Page (technical writing, builds and experiments)
+export const LAB: Page = {
+  TITLE: "Lab",
+  DESCRIPTION: "Technical writing, things I build, experiments and milestones from the tech side of my work.",
 }
 
 // Search Page
 export const SEARCH: Page = {
   TITLE: "Search",
-  DESCRIPTION: "Search every essay, book note and project by keyword.",
+  DESCRIPTION: "Search every essay, book note and lab entry by keyword.",
 }
 
 // Links
@@ -58,8 +58,8 @@ export const LINKS: Links = [
     HREF: "/blog",
   },
   {
-    TEXT: "Projects",
-    HREF: "/projects",
+    TEXT: "Lab",
+    HREF: "/lab",
   },
 ]
 

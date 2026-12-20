@@ -6,13 +6,13 @@ import BottomLayout from "@layouts/BottomLayout.astro"
 import ArticleTopLayout from "@layouts/ArticleTopLayout.astro"
 import ArticleBottomLayout from "@layouts/ArticleBottomLayout.astro"
 
-// Create the static projects pages
+// Create the static lab pages
 export async function getStaticPaths() {
-	const projects = (await getCollection("projects"))
+	const projects = (await getCollection("lab"))
 		.filter((project) => !project.data.draft)
 		.filter((project) => {
 			if (!project.slug) {
-				console.warn("Invalid project (missing slug):", (project as { id: string }).id);
+				console.warn("Invalid lab entry (missing slug):", (project as { id: string }).id);
 				return false;
 			}
 			return true;
@@ -25,10 +25,10 @@ export async function getStaticPaths() {
 }
 
 // Get the requested project
-type Props = CollectionEntry<"projects">
+type Props = CollectionEntry<"lab">
 const project = Astro.props
 if (!project) {
-	throw new Error("Project is undefined")
+	throw new Error("Lab entry is undefined")
 }
 const { title, summary } = project.data
 ---

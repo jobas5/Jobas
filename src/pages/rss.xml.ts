@@ -8,10 +8,10 @@ type Context = {
 
 export async function GET(context: Context) {
   const posts = await getCollection("blog");
-  const projects = await getCollection("projects");
+  const lab = await getCollection("lab");
   const books = await getCollection("books");
 
-  const items = [...posts, ...projects, ...books];
+  const items = [...posts, ...lab, ...books].filter((item) => !item.data.draft);
 
   items.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
 
@@ -23,11 +23,7 @@ export async function GET(context: Context) {
       title: item.data.title,
       description: item.data.summary,
       pubDate: item.data.date,
-      link: item.slug.startsWith("blog")
-        ? `/blog/${item.slug}/`
-        : item.slug.startsWith("projects")
-          ? `/projects/${item.slug}/`
-          : `/books/${item.slug}/`,
+      link: `/${item.collection}/${item.slug}/`,
     })),
   });
 }

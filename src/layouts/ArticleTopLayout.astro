@@ -4,16 +4,16 @@ import { formatDate, readingTime } from "@lib/utils"
 import Arrow from "@components/Arrow.astro"
 
 type Props = {
-  entry: CollectionEntry<"projects"> | CollectionEntry<"blog"> | CollectionEntry<"books">
+  entry: CollectionEntry<"lab"> | CollectionEntry<"blog"> | CollectionEntry<"books">
 }
 
 const { entry } = Astro.props
 const { collection, data, body } = entry
 const { title, summary, date, tags } = data
 
-const demoUrl = collection === "projects" ? data.demoUrl : null
-const repoUrl = collection === "projects" ? data.repoUrl : null
-const KIND = { blog: "Essay", projects: "Project", books: "Book notes" }[collection]
+const demoUrl = collection === "lab" ? data.demoUrl : null
+const repoUrl = collection === "lab" ? data.repoUrl : null
+const KIND = { blog: "Essay", lab: "Lab", books: "Book notes" }[collection]
 ---
 
 <div data-progress class="fixed left-0 top-0 z-[55] h-[2px] w-full origin-left bg-accent" style="transform: scaleX(0)"></div>

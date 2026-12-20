@@ -7,10 +7,10 @@ import Search from "@components/Search"
 import { SEARCH } from "@consts"
 
 const posts = (await getCollection("blog")).filter((e) => !e.data.draft)
-const projects = (await getCollection("projects")).filter((e) => !e.data.draft)
+const lab = (await getCollection("lab")).filter((e) => !e.data.draft)
 const books = (await getCollection("books")).filter((e) => !e.data.draft)
 
-const data = [...posts, ...projects, ...books]
+const data = [...posts, ...lab, ...books]
 ---
 
 <PageLayout title={SEARCH.TITLE} description={SEARCH.DESCRIPTION}>
