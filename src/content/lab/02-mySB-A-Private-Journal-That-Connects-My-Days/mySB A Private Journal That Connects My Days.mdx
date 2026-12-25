@@ -1,0 +1,103 @@
+---
+title: "mySB: A Private Journal That Connects My Days"
+summary: "I wanted Apple Journal's calm, Obsidian's links, and my own storage, on both my Mac and my Android phone. So I built it."
+date: 2026-12-25
+tags: ["Building", "Milestone"]
+draft: false
+demoUrl: "https://mysb.jobas.ai.id"
+repoUrl: "https://github.com/jobas5/mySB"
+---
+
+import { Image } from "astro:assets";
+import cover from "./cover.png";
+import page from "./page.png";
+import phone from "./phone.png";
+import lock from "./lock.png";
+
+<Image src={cover} alt="mySB on a laptop, showing journal entries and a list of categories" width={1600} />
+
+I keep a journal in Apple Journal. It is calm, and it gets out of the way when I want to write. But I use a Mac and an **Android phone**, and Apple Journal does not run on Android. So my journal was stuck on my laptop.
+
+There was a second problem. After almost 300 entries, I could scroll through my days, but I could not **connect** them. When did I last talk to this person? What else did I write about this idea? Obsidian answers that kind of question very well with links between notes.
+
+So I wanted four things in one place:
+
+- the simple, daily feel of **Apple Journal**
+- the `[[links]]` and backlinks of **Obsidian**
+- the same journal on my **laptop and my phone**
+- my words in **storage that I own**, for free
+
+I called it **mySB**, short for *my second brain*.
+
+## What It Does
+
+You write a day, add photos, pick a mood, and choose a category. When you write a name in `[[double brackets]]`, it becomes a page, and that page collects every day that mentions it.
+
+<Image src={page} alt="A page for a person, listing the three entries that mention her" width={1600} />
+
+It also has tags, search, an app lock, backups, and an import for Apple Journal exports. It works offline, and you can install it from the browser, so there is no app store involved.
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+  <Image src={phone} alt="mySB on a phone, with categories above the entries" width={780} style={{ width: "100%", height: "auto" }} />
+  <Image src={lock} alt="The mySB lock screen asking for a PIN" width={780} style={{ width: "100%", height: "auto" }} />
+</div>
+
+*The entries in these screenshots are made up. My real ones stay private.*
+
+## Where the Words Live
+
+This was the most important decision. A journal is personal, so I did not want everyone's entries to sit together in one database that I run.
+
+mySB saves everything **on the device first**. If you connect GitHub, it also syncs with a private repository that you choose:
+
+**Write → Saved on the device → Your private GitHub repository → Your other device**
+
+The text goes from the browser straight to GitHub. My server only handles the login, so it never sees what you write. Every entry is a plain **Markdown file**. If mySB disappears one day, the journal is still there, and Obsidian can open it.
+
+The stack is small:
+
+- **React, TypeScript, Vite and CodeMirror** for the app
+- **IndexedDB** for the copy on each device
+- **Cloudflare Workers** for hosting and login, and **R2** for my own photos
+
+At my size, all of it fits in the free plans.
+
+## The Hard Part Was Sync
+
+Saving a file is easy. The difficult question is: what happens when I edit the same entry on my laptop and my phone?
+
+Each device remembers the last version it shared with GitHub. When something changes, mySB compares three versions: mine, the other one, and the one they both started from. Changes in different places are merged. If both devices changed the same words, it **keeps both versions**.
+
+That became the rule for the whole project: **when in doubt, never drop someone's words.**
+
+## What Went Wrong
+
+The real lessons came after it was online.
+
+**The page that reloaded forever.** I added a small script that reloads the app when a file is missing after an update. On my new domain, Cloudflare added its own analytics script to the page. My security rules blocked it, my script saw a "missing file", and the app reloaded again and again. Now it only reacts to its own files.
+
+**The sync that went silent.** One sync got stuck for about seven minutes and blocked the ones after it. The most likely cause was a request that never got an answer. Now every request has a time limit.
+
+**The titles I deleted by accident.** I always title my entries with the date, like "24 Dec 2026". The importer assumed Apple had added those titles and removed 230 of them. Nothing crashed and the tests passed, because the tests had the same wrong assumption. It only came to light when I was sorting my real entries. The original export was untouched, so every title came back.
+
+The lesson: a test can only check what you already believe.
+
+## Building It with AI
+
+I built mySB with **Claude Code**. I decided what it should be, made the product and privacy decisions, and tested it on my own devices with my own journal. Claude wrote the code and the tests.
+
+As I said after the hackathon, the challenge is no longer writing every line by hand. It is knowing what you want, noticing when something is wrong, and caring enough to go back and fix it.
+
+## What It Does Not Do Yet
+
+- The app lock hides the journal on a device, but it **does not encrypt it**. Encryption is on the list.
+- The Apple Journal import skips videos, and Apple's export does not include categories.
+- There are no desktop downloads yet. For now, you install it from the browser.
+
+Next, I want to add an "on this day" view, and later a graph of how my days connect.
+
+## Try It
+
+You can open **[mySB](https://mysb.jobas.ai.id)** and start writing without an account. Your entries stay in your browser until you decide to connect GitHub. The code is on **[GitHub](https://github.com/jobas5/mySB)** if you want to run your own copy.
+
+I started this because I wanted my journal on my phone. I ended up with a place where my days can finally find each other.
