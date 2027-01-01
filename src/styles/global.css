@@ -11,7 +11,8 @@
   --muted: 108 106 100;
   --line: 17 17 17;
   --surface: 232 229 222;
-  --accent: 255 79 31;    /* signal orange */
+  --glow: 64 214 180;     /* bright sea green: dark mode accent and the hero orb */
+  --accent: 0 112 96;     /* deep sea green, readable as small text on paper */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --copy-btn-margin: 10px;
 }
@@ -22,7 +23,7 @@ html.dark {
   --muted: 138 136 130;
   --line: 236 235 230;
   --surface: 22 22 21;
-  --accent: 255 98 51;
+  --accent: var(--glow);
 }
 
 /* ---------------------------------------------------------------

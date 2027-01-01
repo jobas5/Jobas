@@ -19,8 +19,8 @@ const { title, description, image = "./favicon.png" } = Astro.props;
 />
 <meta name="generator" content={Astro.generator} />
 
-<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
+<!-- Dark by default; public/js/theme.js updates this in light mode -->
+<meta name="theme-color" content="#0a0a0a" />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />

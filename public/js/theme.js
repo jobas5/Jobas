@@ -1,6 +1,16 @@
+// Only holds a choice made with the toggle. The old "theme" key is ignored because it
+// was saved for every visitor, whether they had chosen a theme or not.
+const THEME_KEY = "jobas:theme"
+
+function applyTheme(theme) {
+  document.documentElement.classList.toggle("dark", theme === "dark")
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", theme === "dark" ? "#0a0a0a" : "#f3f1ec")
+}
+
 function changeTheme() {
-  const element = document.documentElement
-  const theme = element.classList.contains("dark") ? "light" : "dark"
+  const theme = document.documentElement.classList.contains("dark") ? "light" : "dark"
 
   const css = document.createElement("style")
 
@@ -17,37 +27,23 @@ function changeTheme() {
   )
   document.head.appendChild(css)
 
-  if (theme === "dark") {
-    element.classList.add("dark")
-  } else {
-    element.classList.remove("dark")
-  }
+  applyTheme(theme)
 
   window.getComputedStyle(css).opacity
   document.head.removeChild(css)
-  localStorage.theme = theme
+  try {
+    localStorage.setItem(THEME_KEY, theme)
+  } catch (e) {}
 }
 
 function preloadTheme() {
-  const theme = (() => {
-    const userTheme = localStorage.theme
+  // Dark unless the visitor picked light with the toggle
+  let theme = "dark"
+  try {
+    if (localStorage.getItem(THEME_KEY) === "light") theme = "light"
+  } catch (e) {}
 
-    if (userTheme === "light" || userTheme === "dark") {
-      return userTheme
-    } else {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-    }
-  })()
-
-  const element = document.documentElement
-
-  if (theme === "dark") {
-    element.classList.add("dark")
-  } else {
-    element.classList.remove("dark")
-  }
-
-  localStorage.theme = theme
+  applyTheme(theme)
 }
 
 window.onload = () => {

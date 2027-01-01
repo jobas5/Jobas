@@ -93,8 +93,10 @@ uniform vec3 uAccent;
 varying vec3 vNormal;
 varying vec3 vViewPos;
 varying float vNoise;
+// Shimmer between deep water blue and a pale tint of the accent
 vec3 palette(float t){
-  return vec3(0.5) + vec3(0.5) * cos(6.28318 * (vec3(1.0) * t + vec3(0.0, 0.12, 0.24)));
+  float w = 0.5 + 0.5 * cos(6.28318 * t);
+  return mix(vec3(0.04, 0.2, 0.42), mix(uAccent, vec3(1.0), 0.3), w);
 }
 void main(){
   vec3 N = normalize(vNormal);
@@ -162,12 +164,14 @@ export function createHeroScene(canvas: HTMLCanvasElement, reduced: boolean): He
   scene.add(root)
 
   // --- Orb
+  // "R G B" from global.css
+  const glow = getComputedStyle(document.documentElement).getPropertyValue("--glow").trim().split(/\s+/)
   const orbUniforms = {
     uTime: { value: 0 },
     uAmp: { value: 0.2 },
     uFreq: { value: 0.8 },
     uDark: { value: 1 },
-    uAccent: { value: new THREE.Color("#ff5a2a") },
+    uAccent: { value: new THREE.Color(`rgb(${glow.join(", ")})`) },
   }
   const orb = new THREE.Mesh(
     new THREE.IcosahedronGeometry(1.15, isMobile ? 40 : 80),
@@ -216,7 +220,6 @@ export function createHeroScene(canvas: HTMLCanvasElement, reduced: boolean): He
     orbUniforms.uDark.value = dark ? 1 : 0
     pointsUniforms.uColor.value.set(dark ? "#ecebe6" : "#111111")
     pointsUniforms.uOpacity.value = dark ? 0.7 : 0.5
-    orbUniforms.uAccent.value.set(dark ? "#ff6233" : "#ff4f1f")
   }
   applyTheme()
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
