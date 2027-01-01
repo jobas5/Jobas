@@ -1,4 +1,4 @@
-import { defineCollection, z } from "astro:content"
+import { defineCollection, reference, z } from "astro:content"
 
 const books = defineCollection({
   type: "content",
@@ -43,4 +43,24 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { books, blog, lab, legal }
+const albums = defineCollection({
+  type: "data",
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      date: z.coerce.date(),
+      // Optional blog post about the whole album
+      story: reference("blog").optional(),
+      photos: z.array(
+        z.object({
+          src: image(),
+          alt: z.string(),
+          caption: z.string(),
+          // Page the photo opens: "#heading" in the story, "/lab/...", or a full URL
+          link: z.string().optional(),
+        }),
+      ),
+    }),
+})
+
+export const collections = { books, blog, lab, legal, albums }

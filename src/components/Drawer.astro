@@ -21,7 +21,7 @@ const links = [...LINKS, { TEXT: "Search", HREF: "/search" }]
             href={LINK.HREF}
             data-drawer-item
             class={cn(
-              "flex items-baseline justify-between py-3 font-serif text-[3.25rem] leading-none tracking-tight",
+              "flex items-baseline justify-between py-[min(0.75rem,1.3svh)] font-serif text-[min(3.25rem,6.5svh)] leading-none tracking-tight",
               isActive(LINK.HREF) && "italic text-accent",
             )}
           >

@@ -1,0 +1,89 @@
+---
+import { Image } from "astro:assets"
+import type { Photo } from "@lib/albums"
+
+type Props = {
+  photos: Photo[]
+}
+
+const { photos } = Astro.props
+
+// Desktop: rows of uncropped photos that share one height. A row is full once it has
+// at least 3 photos and is wide enough (in width / height ratios) not to get too tall.
+const MIN_PHOTOS = 3
+const MIN_RATIO = 2.6
+const MAX_WIDTH = 1600
+
+const ratio = ({ src }: Photo) => src.width / src.height
+const total = (row: Photo[]) => row.reduce((sum, photo) => sum + ratio(photo), 0)
+
+const rows: Photo[][] = [[]]
+for (const photo of photos) {
+  const last = rows[rows.length - 1]
+  if (last.length >= MIN_PHOTOS && total(last) >= MIN_RATIO) rows.push([photo])
+  else last.push(photo)
+}
+
+// Mobile: two columns of squares. In a row with an odd number of photos the widest one
+// takes the full width, so no gaps are left.
+const layout = rows.map((row) => {
+  const widest = row.reduce((a, b) => (ratio(b) > ratio(a) ? b : a), row[0])
+  const width = Math.max(total(row), MIN_RATIO)
+  return {
+    // Keeps a short last row from being stretched
+    spacer: width - total(row),
+    items: row.map((photo) => {
+      const wide = row.length % 2 === 1 && photo === widest
+      const maxWidth = Math.min(photo.src.width, MAX_WIDTH)
+      return {
+        ...photo,
+        wide,
+        ratio: ratio(photo),
+        maxWidth,
+        widths: [400, 700, 1000].filter((w) => w < maxWidth).concat(maxWidth),
+        sizes: `(min-width: 768px) ${Math.ceil((ratio(photo) / width) * 100)}vw, ${wide ? 100 : 50}vw`,
+      }
+    }),
+  }
+})
+---
+
+<div class="grid grid-flow-dense grid-cols-2 gap-x-3 gap-y-7 md:block md:space-y-8">
+  {
+    layout.map(({ items, spacer }) => (
+      <div class="contents md:flex md:gap-5">
+        {items.map(({ src, alt, caption, href, wide, ratio, maxWidth, widths, sizes }) => {
+          const Tag = href ? "a" : "div"
+          return (
+            <Tag
+              href={href}
+              {...(href?.startsWith("http") && { target: "_blank", rel: "noopener" })}
+              data-cursor={href && "Open"}
+              class:list={["group block min-w-0 md:[flex:var(--ratio)_1_0%]", wide && "col-span-2"]}
+              style={`--ratio:${ratio}`}
+            >
+              <div
+                data-clip
+                class:list={[
+                  "overflow-hidden rounded-2xl bg-surface md:aspect-[--ratio]",
+                  wide ? "aspect-[--ratio]" : "aspect-square",
+                ]}
+              >
+                <Image
+                  src={src}
+                  alt={alt}
+                  width={maxWidth}
+                  widths={widths}
+                  sizes={sizes}
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <p class="mt-3 text-sm leading-snug text-muted transition-colors group-hover:text-fg">{caption}</p>
+            </Tag>
+          )
+        })}
+        {spacer > 0 && <div class="hidden md:block" style={`flex:${spacer} 1 0%`} />}
+      </div>
+    ))
+  }
+</div>

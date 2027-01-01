@@ -273,6 +273,10 @@ html.is-loading body {
 html.intro-seen #loader {
   display: none;
 }
+/* Counts next to big headings: keep them inside the line mask, which clips above the letters */
+[data-split] sup {
+  top: 0.9em;
+}
 .split-line {
   overflow: clip;
   padding-bottom: 0.08em;
@@ -314,7 +318,7 @@ article {
   line-height: 1.8;
 }
 article :where(h1, h2, h3, h4) {
-  @apply font-serif font-normal tracking-tight;
+  @apply font-serif font-normal tracking-tight scroll-mt-28;
 }
 article h2 {
   @apply text-4xl mt-16 mb-5;

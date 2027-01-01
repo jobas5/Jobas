@@ -37,6 +37,12 @@ export const LAB: Page = {
   DESCRIPTION: "Technical writing, things I build, experiments and milestones from the tech side of my work.",
 }
 
+// Album Page
+export const ALBUM: Page = {
+  TITLE: "Album",
+  DESCRIPTION: "Moments I want to keep: the sea, the hills, the classrooms and the people.",
+}
+
 // Search Page
 export const SEARCH: Page = {
   TITLE: "Search",
@@ -60,6 +66,10 @@ export const LINKS: Links = [
   {
     TEXT: "Lab",
     HREF: "/lab",
+  },
+  {
+    TEXT: "Album",
+    HREF: "/album",
   },
 ]
 

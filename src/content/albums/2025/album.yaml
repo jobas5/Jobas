@@ -1,0 +1,41 @@
+# One album on the /album page. To add a photo, copy a block below and change it.
+#   src      path to the photo. Put new photos in this folder and write "./photo.jpg"
+#   alt      what the photo shows, for screen readers
+#   caption  the text under the photo
+#   link     optional: what opens when the photo is clicked. Leave it out for a plain photo.
+#            "#heading" is a heading in the story below, "/lab/..." or "/blog/..." is any
+#            page on this site, and "https://..." is another site
+# "story" is optional too: an album doesn't need a blog post.
+title: "2025"
+date: 2025-12-31
+story: "02-2025-retrospective-and-what-i-felt-at-q1-2026/2025-retrospective-and-what-i-felt-at-q1-of-2026"
+photos:
+  - src: "../../blog/02-2025-Retrospective-and-what-I-felt-at-Q1-2026/reunited3.jpeg"
+    alt: "Friends sitting together and hanging out"
+    caption: "Reconnecting with friends in Batam"
+    link: "#1-reconnecting-with-friends-in-batam"
+
+  - src: "../../blog/02-2025-Retrospective-and-what-I-felt-at-Q1-2026/gitex.jpeg"
+    alt: "Six of us in front of the GITEX Asia sign"
+    caption: "GITEX Asia in Singapore"
+    link: "#3-exploring-communities-and-events"
+
+  - src: "../../blog/02-2025-Retrospective-and-what-I-felt-at-Q1-2026/fishing2.jpeg"
+    alt: "Group selfie on a wooden fishing platform at sea"
+    caption: "My first time fishing in the ocean"
+    link: "#4-trying-new-hobbies-fishing"
+
+  - src: "../../blog/02-2025-Retrospective-and-what-I-felt-at-Q1-2026/bestfriend.jpeg"
+    alt: "Three of us at a table with a laptop"
+    caption: "We stayed and talked until midnight"
+    link: "#final-takeaways"
+
+  - src: "../../blog/02-2025-Retrospective-and-what-I-felt-at-Q1-2026/fish.jpeg"
+    alt: "Fish arranged in a circle on a round table"
+    caption: "Everything we caught"
+    link: "#4-trying-new-hobbies-fishing"
+
+  - src: "../../blog/02-2025-Retrospective-and-what-I-felt-at-Q1-2026/gym.jpeg"
+    alt: "Gym mirror photo"
+    caption: "One of my best decisions of 2025"
+    link: "#2-becoming-more-aware-of-my-health"

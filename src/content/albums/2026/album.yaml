@@ -1,0 +1,86 @@
+# One album on the /album page. To add a photo, copy a block below and change it.
+#   src      path to the photo. Put new photos in this folder and write "./photo.jpg"
+#   alt      what the photo shows, for screen readers
+#   caption  the text under the photo
+#   link     optional: what opens when the photo is clicked. Leave it out for a plain photo.
+#            "#heading" is a heading in the story below, "/lab/..." or "/blog/..." is any
+#            page on this site, and "https://..." is another site
+# "story" is optional too: an album doesn't need a blog post.
+title: "2026"
+date: 2026-12-31
+story: "03-2026-retrospective-and-what-i-feel-about-q1-2027/2026-retrospective-and-what-i-feel-about-q1-of-2027"
+photos:
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/snorkeling.jpg"
+    alt: "Me underwater above a coral reef, wearing a snorkel and fins"
+    caption: "Not free diving yet, but getting there"
+    link: "#a-year-of-going-back-to-nature"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/kuadh-3.jpg"
+    alt: "Me with a birthday cake made of dimsum"
+    caption: "A birthday cake made of dimsum"
+    link: "#manusia-kuadh"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/camp.jpg"
+    alt: "Sunset by the beach from a hammock"
+    caption: "Sunset from a hammock"
+    link: "#a-year-of-going-back-to-nature"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/uib-panelist.jpg"
+    alt: "A full auditorium of students at UIB"
+    caption: "The view from the front at UIB"
+    link: "#a-year-of-finding-out-that-i-love-to-teach"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/foya-1.jpg"
+    alt: "Friends sitting around a bonfire on the beach at night"
+    caption: "A bonfire on the beach"
+    link: "#foya-foya"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/kandap-portrait.jpg"
+    alt: "Me on the Kandap hill trail with the sea behind me"
+    caption: "Kandap hill, with the sea behind me"
+    link: "#a-year-of-going-back-to-nature"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/hackathon-1.jpg"
+    alt: "Three of us in front of the Rising Batam stage"
+    caption: "Cool people we met at the hackathon"
+    link: "/lab/01-secured-1st-place-in-an-international-corss-border-hackathon/secured-1st-place-in-an-international-cross-border-hackathon"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/uib-class-1.jpg"
+    alt: "Me with one of my UIB classes, everyone gathered around the lecturer's desk"
+    caption: "My students at UIB. Can you find the lecturer?"
+    link: "#a-year-of-finding-out-that-i-love-to-teach"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/concert.jpg"
+    alt: "A hand holding red photobooth strips"
+    caption: "Photobooth strips from my first concert"
+    link: "#my-very-first-concert"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/kandap-group.jpg"
+    alt: "Group photo on top of Kandap hill"
+    caption: "All of us on top of Kandap hill"
+    link: "#a-year-of-going-back-to-nature"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/colleagues-party.jpg"
+    alt: "Colleagues sitting together on the floor with snacks and gifts"
+    caption: "Colleagues at work, friends in life"
+    link: "#a-year-of-being-surrounded-by-beautiful-souls"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/growthr-2.jpg"
+    alt: "Four of us working on laptops around a meeting table"
+    caption: "One table, currently cooking something"
+    link: "#growthrid"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/kuadh-1.jpg"
+    alt: "The three of us taking a selfie on the stairs with snacks"
+    caption: "The original Manusia Kuadh"
+    link: "#manusia-kuadh"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/sma-3.jpg"
+    alt: "Three of us, high school friends, sitting outside at night"
+    caption: "We got older, but the jokes are still the same"
+    link: "#a-year-of-being-surrounded-by-beautiful-souls"
+
+  - src: "../../blog/03-2026-Retrospective-and-What-I-Feel-About-Q1-2027/foya-2.jpg"
+    alt: "Group photo in front of a stage at night"
+    caption: "A night in the city"
+    link: "#foya-foya"
