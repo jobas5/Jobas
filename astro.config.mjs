@@ -6,7 +6,7 @@ import tailwind from "@astrojs/tailwind"
 import solidJs from "@astrojs/solid-js"
 
 export default defineConfig({
-  site: "https://jobas.pages.dev",
+  site: "https://jobas.ai.id",
   // "Projects" was renamed to "Lab": keep old links working
   redirects: {
     "/projects": "/lab",

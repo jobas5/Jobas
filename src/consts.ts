@@ -5,7 +5,7 @@ export const SITE: Site = {
   TITLE: "Jobas",
   DESCRIPTION: "Welcome to Jobas Personal Website, a portfolio and blog designed and wrote by me.",
   AUTHOR: "Jobas",
-  DOMAIN: "https://jobas.pages.dev",
+  DOMAIN: "https://jobas.ai.id",
 }
 
 // Personal details used across the redesigned layout
